@@ -2,9 +2,9 @@
 
 const Storage = (() => {
   const KEYS = {
-    SETTINGS:    'wq_settings',
-    HIGHSCORES:  'wq_highscores',
-    STATS:       'wq_stats'
+    SETTINGS:   'wq_settings_v2',
+    HIGHSCORES: 'wq_highscores_v2',
+    STATS:      'wq_stats_v2'
   };
 
   function _get(key, def) {
@@ -18,8 +18,11 @@ const Storage = (() => {
   return {
     getSettings() {
       return _get(KEYS.SETTINGS, {
-        sound: true, vibration: true, darkMode: true,
-        diagonal: true, reverse: true
+        sound:      true,
+        vibration:  true,
+        diagonal:   true,
+        reverse:    true,
+        colorTheme: 'dark'
       });
     },
 
@@ -31,17 +34,16 @@ const Storage = (() => {
       const all = this.getHighScores();
       const key = `${themeId}_${diffId}`;
       if (!all[key]) all[key] = [];
-      all[key].push({ ...entry, date: Date.now() });
+      const record = { ...entry, date: Date.now() };
+      all[key].push(record);
       all[key].sort((a, b) => b.score - a.score);
       all[key] = all[key].slice(0, 10);
       _set(KEYS.HIGHSCORES, all);
-      return all[key].findIndex(e => e.date === entry.date || e.score === entry.score) + 1;
+      return all[key].findIndex(e => e.date === record.date) + 1;
     },
 
     getBestScore(themeId, diffId) {
-      const all = this.getHighScores();
-      const key = `${themeId}_${diffId}`;
-      return all[key]?.[0]?.score ?? 0;
+      return this.getHighScores()[`${themeId}_${diffId}`]?.[0]?.score ?? 0;
     },
 
     getStats() {

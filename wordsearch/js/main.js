@@ -7,28 +7,29 @@
   const game      = new WordSearchGame();
   const ui        = new UIController(game, audio, particles);
 
-  // Init audio on first user gesture
-  function initAudio() {
+  // Initialise audio on first gesture (browser policy)
+  function onFirstGesture() {
     audio.init();
-    document.removeEventListener('click',     initAudio);
-    document.removeEventListener('touchstart', initAudio);
+    document.removeEventListener('click',      onFirstGesture);
+    document.removeEventListener('touchstart', onFirstGesture);
   }
-  document.addEventListener('click',      initAudio, { once: true });
-  document.addEventListener('touchstart', initAudio, { once: true });
+  document.addEventListener('click',      onFirstGesture, { once: true });
+  document.addEventListener('touchstart', onFirstGesture, { once: true });
 
-  // Splash → menu
   ui.init();
+
+  // Animated splash → menu
   const fill = document.querySelector('.loading-fill');
-  let progress = 0;
-  const loadInterval = setInterval(() => {
-    progress += Math.random() * 18 + 8;
-    if (fill) fill.style.width = Math.min(progress, 100) + '%';
-    if (progress >= 100) {
-      clearInterval(loadInterval);
+  let pct = 0;
+  const loadTimer = setInterval(() => {
+    pct += Math.random() * 22 + 6;
+    if (fill) fill.style.width = Math.min(pct, 100) + '%';
+    if (pct >= 100) {
+      clearInterval(loadTimer);
       setTimeout(() => {
         document.getElementById('screen-splash').classList.remove('active');
         ui.showScreen('menu');
-      }, 350);
+      }, 320);
     }
-  }, 80);
+  }, 70);
 })();

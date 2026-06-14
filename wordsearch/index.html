@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0d0d1a">
-  <meta name="description" content="WordQuest Pro — Profesyonel Türkçe Kelime Arama Oyunu. 10 tema, 4 zorluk, skor tablosu ve daha fazlası!">
-  <meta property="og:title" content="WordQuest Pro">
-  <meta property="og:description" content="Profesyonel kelime arama oyunu — Türkçe, 10 tema, 4 zorluk seviyesi">
-  <title>WordQuest Pro — Kelime Arama Oyunu</title>
-
+  <meta name="description" content="WordQuest Pro — Professional Word Search Game. 25 themes, 4 difficulty levels, 6 visual themes, leaderboards and more!">
+  <title>WordQuest Pro — Word Search Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -16,84 +13,91 @@
 </head>
 <body>
 
-<!-- ═══════════ SPLASH ═══════════ -->
+<!-- ════════ SPLASH ════════ -->
 <div id="screen-splash" class="screen active">
   <div class="splash-content">
-    <div class="logo-container">
+    <div class="logo-wrap">
       <div class="logo-icon">🔍</div>
       <h1 class="logo-text">WordQuest<span>Pro</span></h1>
     </div>
-    <p class="tagline">Kelimeleri Bul · Rekabeti Kazan</p>
-    <div class="loading-bar">
-      <div class="loading-fill"></div>
-    </div>
+    <p class="splash-tagline">FIND WORDS · BEAT RECORDS</p>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
   </div>
 </div>
 
-<!-- ═══════════ MENU ═══════════ -->
+<!-- ════════ MENU ════════ -->
 <div id="screen-menu" class="screen">
   <header class="menu-header">
     <h1 class="menu-logo">WordQuest<span>Pro</span></h1>
     <div class="menu-actions">
-      <button class="icon-btn" id="btn-leaderboard" title="Liderlik Tablosu">🏆</button>
-      <button class="icon-btn" id="btn-settings" title="Ayarlar">⚙️</button>
+      <!-- Color theme quick-switch -->
+      <div class="ctheme-strip">
+        <button class="ctheme-btn active" data-ct="dark"     title="Dark">🌑</button>
+        <button class="ctheme-btn"        data-ct="light"    title="Light">☀️</button>
+        <button class="ctheme-btn"        data-ct="ocean"    title="Ocean">🌊</button>
+        <button class="ctheme-btn"        data-ct="forest"   title="Forest">🌲</button>
+        <button class="ctheme-btn"        data-ct="sunset"   title="Sunset">🌅</button>
+        <button class="ctheme-btn"        data-ct="midnight" title="Midnight">🌃</button>
+      </div>
+      <button class="icon-btn" id="btn-leaderboard" title="Leaderboard">🏆</button>
+      <button class="icon-btn" id="btn-settings"    title="Settings">⚙️</button>
     </div>
   </header>
 
   <section class="section">
-    <h2 class="section-title">🎨 Tema Seç</h2>
+    <h2 class="section-title">🎨 Select Theme</h2>
     <div class="theme-grid" id="theme-grid"></div>
   </section>
 
   <section class="section">
-    <h2 class="section-title">⚡ Zorluk Seviyesi</h2>
+    <h2 class="section-title">⚡ Difficulty</h2>
     <div class="difficulty-grid" id="diff-grid"></div>
   </section>
 
   <div class="menu-footer">
     <button class="btn-primary" id="btn-start">
-      <span>Oyunu Başlat</span>
+      <span>Play Now</span>
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
     </button>
     <div class="player-stats" id="player-stats"></div>
   </div>
 </div>
 
-<!-- ═══════════ GAME ═══════════ -->
+<!-- ════════ GAME ════════ -->
 <div id="screen-game" class="screen">
   <div id="game-bg"></div>
 
   <!-- Top bar -->
   <div class="game-topbar">
-    <button class="icon-btn" id="btn-pause" title="Duraklat">⏸</button>
+    <button class="icon-btn" id="btn-pause" title="Pause">⏸</button>
 
     <div class="game-info">
       <div class="info-item">
-        <span class="info-label">Puan</span>
+        <span class="info-label">Score</span>
         <span class="info-value" id="score-display">0</span>
       </div>
 
       <div id="timer-container">
         <div class="timer-circle">
           <svg class="timer-svg" viewBox="0 0 100 100">
-            <circle class="timer-bg" cx="50" cy="50" r="45"/>
+            <circle class="timer-bg"       cx="50" cy="50" r="45"/>
             <circle class="timer-progress" id="timer-circle" cx="50" cy="50" r="45"
-              style="stroke-dasharray:283; stroke-dashoffset:0"/>
+                    style="stroke-dasharray:283;stroke-dashoffset:0"/>
           </svg>
           <span class="timer-text" id="timer-display">00:00</span>
         </div>
       </div>
 
       <div class="info-item">
-        <span class="info-label">İpucu</span>
+        <span class="info-label">Hints</span>
         <span class="info-value" id="hint-display">3</span>
       </div>
     </div>
 
-    <button class="icon-btn" id="btn-hint" title="İpucu Kullan">💡</button>
+    <button class="icon-btn" id="btn-hint" title="Use Hint">💡</button>
   </div>
 
-  <!-- Game content -->
+  <!-- Main content -->
   <div class="game-content">
     <div class="grid-container">
       <div class="grid-wrapper">
@@ -103,29 +107,29 @@
 
     <aside class="word-panel">
       <div class="word-panel-header">
-        <span class="theme-badge" id="theme-badge">🌿 Doğa</span>
+        <span class="theme-badge" id="theme-badge">🌿 Nature</span>
         <span id="progress-text">0 / 0</span>
       </div>
       <div class="progress-bar"><div id="progress-bar-fill"></div></div>
       <div class="word-list" id="word-list"></div>
       <div class="word-panel-footer">
-        <button class="btn-secondary" id="btn-quit">← Menü</button>
+        <button class="btn-secondary" id="btn-quit">← Menu</button>
       </div>
     </aside>
   </div>
 </div>
 
-<!-- ═══════════ OVERLAYS ═══════════ -->
+<!-- ════════ OVERLAYS ════════ -->
 
 <!-- Pause -->
 <div id="screen-pause" class="overlay hidden">
   <div class="overlay-card">
-    <h2>⏸ Oyun Duraklatıldı</h2>
+    <h2>⏸ Game Paused</h2>
     <div class="pause-stats" id="pause-stats"></div>
     <div class="overlay-actions">
-      <button class="btn-primary" id="btn-resume">▶ Devam Et</button>
-      <button class="btn-secondary" id="btn-restart">↺ Yeniden Başlat</button>
-      <button class="btn-danger" id="btn-menu-from-pause">Ana Menü</button>
+      <button class="btn-primary"    id="btn-resume">▶ Resume</button>
+      <button class="btn-secondary"  id="btn-restart">↺ Restart</button>
+      <button class="btn-danger"     id="btn-menu-from-pause">Main Menu</button>
     </div>
   </div>
 </div>
@@ -134,14 +138,14 @@
 <div id="screen-win" class="overlay hidden">
   <div class="overlay-card win-card">
     <div class="win-emoji">🎉</div>
-    <h2>Tebrikler!</h2>
-    <p class="win-subtitle">Tüm kelimeleri buldunuz! Muhteşem!</p>
+    <h2>Congratulations!</h2>
+    <p class="win-subtitle">You found all the words!</p>
     <div class="stars-container" id="stars-container"></div>
     <div class="win-stats" id="win-stats"></div>
     <div class="overlay-actions">
-      <button class="btn-primary" id="btn-play-again">▶ Tekrar Oyna</button>
-      <button class="btn-secondary" id="btn-next-theme">Sonraki Tema ›</button>
-      <button class="btn-ghost" id="btn-menu-from-win">Ana Menü</button>
+      <button class="btn-primary"   id="btn-play-again">▶ Play Again</button>
+      <button class="btn-secondary" id="btn-next-theme">Next Theme ›</button>
+      <button class="btn-ghost"     id="btn-menu-from-win">Main Menu</button>
     </div>
   </div>
 </div>
@@ -150,12 +154,12 @@
 <div id="screen-lose" class="overlay hidden">
   <div class="overlay-card lose-card">
     <div class="lose-emoji">⏱️</div>
-    <h2>Süre Doldu!</h2>
+    <h2>Time's Up!</h2>
     <p class="lose-subtitle" id="lose-text"></p>
     <div class="lose-stats" id="lose-stats"></div>
     <div class="overlay-actions">
-      <button class="btn-primary" id="btn-retry">↺ Tekrar Dene</button>
-      <button class="btn-ghost" id="btn-menu-from-lose">Ana Menü</button>
+      <button class="btn-primary" id="btn-retry">↺ Try Again</button>
+      <button class="btn-ghost"   id="btn-menu-from-lose">Main Menu</button>
     </div>
   </div>
 </div>
@@ -164,7 +168,7 @@
 <div id="screen-leaderboard" class="overlay hidden">
   <div class="overlay-card leaderboard-card">
     <div class="overlay-header">
-      <h2>🏆 Liderlik Tablosu</h2>
+      <h2>🏆 Leaderboard</h2>
       <button class="icon-btn close-btn" id="btn-close-lb">✕</button>
     </div>
     <div class="lb-tabs" id="lb-tabs"></div>
@@ -176,15 +180,44 @@
 <div id="screen-settings" class="overlay hidden">
   <div class="overlay-card settings-card">
     <div class="overlay-header">
-      <h2>⚙️ Ayarlar</h2>
+      <h2>⚙️ Settings</h2>
       <button class="icon-btn close-btn" id="btn-close-settings">✕</button>
     </div>
 
     <div class="settings-list">
+
+      <!-- Visual Theme -->
+      <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:10px;">
+        <div class="setting-info">
+          <span class="setting-name">🎨 Visual Theme</span>
+          <span class="setting-desc">Choose your colour scheme</span>
+        </div>
+        <div class="ctheme-row">
+          <button class="ctheme-btn-lg ctheme-btn active" data-ct="dark">
+            <span class="cti">🌑</span>Dark
+          </button>
+          <button class="ctheme-btn-lg ctheme-btn" data-ct="light">
+            <span class="cti">☀️</span>Light
+          </button>
+          <button class="ctheme-btn-lg ctheme-btn" data-ct="ocean">
+            <span class="cti">🌊</span>Ocean
+          </button>
+          <button class="ctheme-btn-lg ctheme-btn" data-ct="forest">
+            <span class="cti">🌲</span>Forest
+          </button>
+          <button class="ctheme-btn-lg ctheme-btn" data-ct="sunset">
+            <span class="cti">🌅</span>Sunset
+          </button>
+          <button class="ctheme-btn-lg ctheme-btn" data-ct="midnight">
+            <span class="cti">🌃</span>Night
+          </button>
+        </div>
+      </div>
+
       <div class="setting-item">
         <div class="setting-info">
-          <span class="setting-name">🔊 Ses Efektleri</span>
-          <span class="setting-desc">Oyun seslerini aç / kapat</span>
+          <span class="setting-name">🔊 Sound Effects</span>
+          <span class="setting-desc">Toggle game audio</span>
         </div>
         <label class="toggle">
           <input type="checkbox" id="setting-sound" checked>
@@ -194,8 +227,8 @@
 
       <div class="setting-item">
         <div class="setting-info">
-          <span class="setting-name">📳 Titreşim</span>
-          <span class="setting-desc">Dokunma geri bildirimi</span>
+          <span class="setting-name">📳 Vibration</span>
+          <span class="setting-desc">Haptic feedback on mobile</span>
         </div>
         <label class="toggle">
           <input type="checkbox" id="setting-vibration" checked>
@@ -205,19 +238,8 @@
 
       <div class="setting-item">
         <div class="setting-info">
-          <span class="setting-name">🌙 Koyu Tema</span>
-          <span class="setting-desc">Karanlık görünüm modu</span>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="setting-darkmode" checked>
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-
-      <div class="setting-item">
-        <div class="setting-info">
-          <span class="setting-name">↗ Çapraz Kelimeler</span>
-          <span class="setting-desc">Kelimeleri çapraz yönde yerleştir</span>
+          <span class="setting-name">↗ Diagonal Words</span>
+          <span class="setting-desc">Place words diagonally</span>
         </div>
         <label class="toggle">
           <input type="checkbox" id="setting-diagonal" checked>
@@ -227,8 +249,8 @@
 
       <div class="setting-item">
         <div class="setting-info">
-          <span class="setting-name">⟵ Ters Kelimeler</span>
-          <span class="setting-desc">Kelimeleri tersine yerleştir</span>
+          <span class="setting-name">⟵ Reversed Words</span>
+          <span class="setting-desc">Place words in reverse direction</span>
         </div>
         <label class="toggle">
           <input type="checkbox" id="setting-reverse" checked>
@@ -238,19 +260,19 @@
 
       <div class="setting-item danger-item">
         <div class="setting-info">
-          <span class="setting-name">🗑 Verileri Sıfırla</span>
-          <span class="setting-desc">Tüm skorlar ve istatistikler silinir</span>
+          <span class="setting-name">🗑 Reset All Data</span>
+          <span class="setting-desc">Deletes all scores and statistics</span>
         </div>
-        <button class="btn-danger-small" id="btn-reset-data">Sıfırla</button>
+        <button class="btn-danger-small" id="btn-reset-data">Reset</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Particle canvas -->
+<!-- Particles -->
 <canvas id="particle-canvas" class="particle-canvas"></canvas>
 
-<!-- Scripts (load order matters) -->
+<!-- Scripts (order matters) -->
 <script src="js/words.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/audio.js"></script>
